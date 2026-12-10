@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace OCA\ScimClient\Service;
 
 use OCA\ScimClient\AppInfo\Application;
+use OCA\ScimClient\AuditLog\Operation;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IGroup;
 use OCP\IGroupManager;
 use OCP\IUser;
@@ -35,6 +37,7 @@ class ScimApiService {
 		private readonly NetworkService $networkService,
 		private readonly LoggerInterface $logger,
 		private readonly Parser $nameParser,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 	}
 
@@ -328,6 +331,13 @@ class ScimApiService {
 				}
 			}
 		}
+
+		$succeeded = count(array_filter(array_column($events, 'success')));
+		$this->eventDispatcher->dispatchTyped(Operation::ServerSynced->event('Users and groups were synced to SCIM server %s: %d operations succeeded, %d failed', [
+			'serverId' => $server['id'] ?? null,
+			'succeeded' => $succeeded,
+			'failed' => count($events) - $succeeded,
+		]));
 
 		return $events;
 	}
