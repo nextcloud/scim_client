@@ -67,6 +67,18 @@ click on **Delete** next to the desired server or:
 ./occ scim_client:server:unregister <name>
 ```
 
+## Audit log
+
+With the Auditing / Logging app (`admin_audit`) enabled, the following actions are written to the audit log. API keys are never logged. On Nextcloud 36 and later each entry carries its operation id.
+
+| Operation | Logged when |
+| --- | --- |
+| `scim_client.server.created` | An SCIM server was registered (server id, name, URL) |
+| `scim_client.server.updated` | An SCIM server was updated (server id, name, URL) |
+| `scim_client.server.deleted` | An SCIM server was unregistered (server id, name) |
+| `scim_client.server_sync.requested` | An admin requested a sync of all users and groups to a server from the settings page |
+| `scim_client.server.synced` | All users and groups were pushed to a server by the background job or `occ scim_client:server:sync` (server id, succeeded and failed operation counts) |
+
 ## Development
 
 To build the app from source,

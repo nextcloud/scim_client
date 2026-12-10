@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\ScimClient\Controller;
 
 use OCA\ScimClient\AppInfo\Application;
+use OCA\ScimClient\AuditLog\Operation;
 use OCA\ScimClient\Db\ScimServer;
 use OCA\ScimClient\Service\ScimApiService;
 use OCA\ScimClient\Service\ScimEventService;
@@ -20,6 +21,7 @@ use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\Response;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 
 class ScimServerController extends ApiController {
@@ -30,6 +32,7 @@ class ScimServerController extends ApiController {
 		private readonly ScimEventService $scimEventService,
 		private readonly ScimServerService $scimServerService,
 		private readonly ScimSyncRequestService $scimSyncRequestService,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -150,6 +153,12 @@ class ScimServerController extends ApiController {
 	public function syncScimServer(int $id): Response {
 		$params = ['server_id' => $id];
 		$request = $this->scimSyncRequestService->addScimSyncRequest($params);
+
+		if ($request) {
+			$this->eventDispatcher->dispatchTyped(Operation::ServerSyncRequested->event('Sync of all users and groups to SCIM server %s was requested', [
+				'serverId' => $id,
+			]));
+		}
 
 		return new JSONResponse([
 			'success' => (bool)$request,
