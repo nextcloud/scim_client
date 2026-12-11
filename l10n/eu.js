@@ -5,6 +5,7 @@ OC.L10N.register(
     "Bad credentials" : "Kredentzial okerrak",
     "Cancel" : "Utzi",
     "Delete" : "Ezabatu",
+    "URL should start with http:// or https://" : "URLak http:// edo https:// aurrizkiarekin hasi behar du",
     "Password confirmation failed" : "Pasahitzaren berrespenak huts egin du",
     "Name" : "Izena",
     "Server URL" : "Zerbitzariaren URLa",
