@@ -12,7 +12,7 @@
 					:key="server.id"
 					:server="server"
 					:servers="servers"
-					:get-all-servers="getAllServers" />
+					:getAllServers="getAllServers" />
 			</ul>
 			<NcEmptyContent
 				v-else
@@ -33,21 +33,18 @@
 				<NcLoadingIcon v-else :size="20" />
 			</template>
 		</NcButton>
-		<RegisterServerModal v-model:show="showRegisterModal" :servers="servers" :get-all-servers="getAllServers" />
+		<RegisterServerModal v-model:show="showRegisterModal" :servers="servers" :getAllServers="getAllServers" />
 	</div>
 </template>
 
 <script>
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
-
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
-
 import FormatListBulletedIcon from 'vue-material-design-icons/FormatListBulleted.vue'
 import PlusIcon from 'vue-material-design-icons/Plus.vue'
-
 import RegisterServerModal from './RegisterServerModal.vue'
 import ServerListItem from './ServerListItem.vue'
 
@@ -62,26 +59,31 @@ export default {
 		RegisterServerModal,
 		ServerListItem,
 	},
+
 	props: {
 		servers: {
 			type: Array,
 			required: true,
-			default: () => [],
 		},
 	},
+
+	emits: ['update:servers'],
+
 	data() {
 		return {
 			registering: false,
 			showRegisterModal: false,
 		}
 	},
+
 	methods: {
 		showRegister() {
 			this.showRegisterModal = true
 		},
+
 		getAllServers() {
 			return axios.get(generateUrl('/apps/scim_client/servers'))
-				.then(res => this.$emit('update:servers', res.data))
+				.then((res) => this.$emit('update:servers', res.data))
 		},
 	},
 }

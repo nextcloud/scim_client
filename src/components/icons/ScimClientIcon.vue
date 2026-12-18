@@ -22,19 +22,24 @@
 <script>
 export default {
 	name: 'ScimClientIcon',
+
 	props: {
 		title: {
 			type: String,
 			default: '',
 		},
+
 		fillColor: {
 			type: String,
 			default: 'currentColor',
 		},
+
 		size: {
 			type: Number,
 			default: 24,
 		},
 	},
+
+	emits: ['click'],
 }
 </script>

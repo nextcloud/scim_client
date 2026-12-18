@@ -1,23 +1,19 @@
 {
   "name": "scim_client",
-  "description": "Nextcloud SCIM Client",
   "version": "1.0.0",
-  "author": "Nextcloud GmbH and Nextcloud contributors",
+  "description": "Nextcloud SCIM Client",
   "license": "AGPL-3.0-or-later",
-  "engines": {
-    "node": "^24.0.0",
-    "npm": "^11.3.0"
-  },
+  "author": "Nextcloud GmbH and Nextcloud contributors",
+  "type": "module",
   "scripts": {
     "build": "NODE_ENV=production vite build",
     "dev": "NODE_ENV=development vite --mode development build",
-    "watch": "NODE_ENV=development vite --mode development build --watch",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "stylelint": "stylelint src/**/*.vue src/**/*.scss src/**/*.css",
-    "stylelint:fix": "stylelint src/**/*.vue src/**/*.scss src/**/*.css --fix"
+    "stylelint:fix": "stylelint src/**/*.vue src/**/*.scss src/**/*.css --fix",
+    "watch": "NODE_ENV=development vite --mode development build --watch"
   },
-  "type": "module",
   "browserslist": [
     "extends @nextcloud/browserslist-config"
   ],
@@ -25,6 +21,7 @@
     "@nextcloud/axios": "^2.5.1",
     "@nextcloud/dialogs": "^7.2.0",
     "@nextcloud/initial-state": "^3.0.0",
+    "@nextcloud/logger": "^3.0.3",
     "@nextcloud/password-confirmation": "^6.0.2",
     "@nextcloud/router": "^3.0.1",
     "@nextcloud/vue": "^9.3.1",
@@ -39,5 +36,9 @@
     "eslint": "^10.0.0",
     "vite-plugin-eslint2": "^5.3.2",
     "vite-plugin-stylelint": "^6.0.2"
+  },
+  "engines": {
+    "node": "^24.0.0",
+    "npm": "^11.3.0"
   }
 }
