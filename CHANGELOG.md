@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-18
+
+### Added
+
+- Log SCIM server changes and syncs to the admin audit log. #233
+
+### Changed
+
+- Bump maximum supported Nextcloud version to 36. #239
+- Update npm packages. #182 #183 #189 #190 #195 #199 #201 #203 #205 #211 #215 #217 #218 #221 #224 #226 #228 #231 #235 #236 #237
+- Update GitHub Actions workflows. #187 #200 #212 #214 #227
+- Update composer dependencies. #213 #216 #234
+
 ## [1.4.0] - 2026-07-15
 
 ### Changed
@@ -134,7 +147,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial app release.
 
-[Unreleased]: https://github.com/nextcloud/scim_client/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/nextcloud/scim_client/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/nextcloud/scim_client/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/nextcloud/scim_client/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/nextcloud/scim_client/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/nextcloud/scim_client/compare/v1.2.0...v1.2.1
