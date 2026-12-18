@@ -32,7 +32,6 @@
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcModal from '@nextcloud/vue/components/NcModal'
-
 import TrashCanOutlineIcon from 'vue-material-design-icons/TrashCanOutline.vue'
 
 export default {
@@ -43,32 +42,37 @@ export default {
 		NcModal,
 		TrashCanOutlineIcon,
 	},
+
 	props: {
 		show: {
 			type: Boolean,
 			required: true,
-			default: false,
 		},
+
 		deleteServer: {
 			type: Function,
 			required: true,
 		},
+
 		deleting: {
 			type: Boolean,
 			required: true,
-			default: false,
 		},
+
 		server: {
 			type: Object,
 			required: true,
-			default: () => {},
 		},
 	},
+
+	emits: ['update:show'],
+
 	data() {
 		return {
 			modalName: t('scim_client', 'Delete Server Confirmation'),
 		}
 	},
+
 	methods: {
 		closeModal() {
 			this.$emit('update:show', false)

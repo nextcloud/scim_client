@@ -19,7 +19,7 @@
 					:placeholder="t('scim_client', 'Server Nickname')"
 					:aria-label="t('scim_client', 'Server Nickname')"
 					:error="!isServerNameUnique"
-					:helper-text="serverNameFieldHelperText" />
+					:helperText="serverNameFieldHelperText" />
 			</div>
 			<div class="form-group" :aria-label="t('scim_client', 'Server URL')">
 				<label for="server-url">{{ t('scim_client', 'Server URL') }}</label>
@@ -29,15 +29,15 @@
 					:placeholder="exampleUrl"
 					:aria-label="t('scim_client', 'Server URL')"
 					:error="!isServerUrlValid || !isServerUrlUnique"
-					:helper-text="serverUrlFieldHelperText" />
+					:helperText="serverUrlFieldHelperText" />
 			</div>
 			<div class="form-group" :aria-label="t('scim_client', 'API Key')">
 				<label for="server-api-key">{{ t('scim_client', 'API Key') }}</label>
 				<NcPasswordField
 					id="server-api-key"
 					v-model="serverApiKey"
-					:as-text="true"
-					:show-trailing-button="false"
+					:asText="true"
+					:showTrailingButton="false"
 					:placeholder="t('scim_client', 'Server API Key')"
 					:aria-label="t('scim_client', 'Server API Key')" />
 			</div>
@@ -69,18 +69,17 @@
 
 <script>
 import axios from '@nextcloud/axios'
-import { showSuccess, showError } from '@nextcloud/dialogs'
+import { showError, showSuccess } from '@nextcloud/dialogs'
 import { confirmPassword } from '@nextcloud/password-confirmation'
 import { generateUrl } from '@nextcloud/router'
-
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcInputField from '@nextcloud/vue/components/NcInputField'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcModal from '@nextcloud/vue/components/NcModal'
 import NcPasswordField from '@nextcloud/vue/components/NcPasswordField'
-
 import CheckIcon from 'vue-material-design-icons/Check.vue'
 import ConnectionIcon from 'vue-material-design-icons/Connection.vue'
+import logger from '../../logger.js'
 
 export default {
 	name: 'RegisterServerModal',
@@ -93,27 +92,32 @@ export default {
 		NcModal,
 		NcPasswordField,
 	},
+
 	props: {
 		show: {
 			type: Boolean,
 			required: true,
-			default: false,
 		},
+
 		servers: {
 			type: Array,
 			required: true,
-			default: () => [],
 		},
+
 		getAllServers: {
 			type: Function,
 			required: true,
 		},
+
 		server: {
 			type: Object,
 			required: false,
 			default: () => null,
 		},
 	},
+
+	emits: ['update:show'],
+
 	data() {
 		return {
 			checkingServerConnection: false,
@@ -125,19 +129,24 @@ export default {
 			serverApiKey: this.server?.api_key ?? '',
 		}
 	},
+
 	computed: {
 		modalName() {
 			return this.isEdit ? t('scim_client', 'Edit Server Details') : t('scim_client', 'Register New Server')
 		},
+
 		isServerNameUnique() {
-			return !this.servers.length || !this.servers.some(server => server.name === this.serverName.trim() && server.name !== this.server?.name)
+			return !this.servers.length || !this.servers.some((server) => server.name === this.serverName.trim() && server.name !== this.server?.name)
 		},
+
 		serverNameFieldHelperText() {
 			return this.isServerNameUnique ? '' : t('scim_client', 'A server with this name already exists')
 		},
+
 		isServerUrlValid() {
 			return !this.serverUrl.length || /^https?:\/\//.test(this.serverUrl)
 		},
+
 		isServerUrlUnique() {
 			if (!this.servers.length) {
 				return true
@@ -147,6 +156,7 @@ export default {
 			const newServerUrl = this.serverUrl.replace(endSlashes, '')
 			return !this.servers.some((server) => server.url === newServerUrl && server.url !== this.server?.url)
 		},
+
 		serverUrlFieldHelperText() {
 			if (this.serverUrl.length && !this.isServerUrlValid) {
 				return t('scim_client', 'URL should start with http:// or https://')
@@ -158,13 +168,16 @@ export default {
 
 			return ''
 		},
+
 		isServerDetailsValidated() {
 			return this.serverUrl.length && this.isServerUrlValid && this.isServerUrlUnique && this.serverApiKey.length
 		},
+
 		isFormValidated() {
 			return this.serverName.trim().length && this.isServerNameUnique && this.isServerDetailsValidated
 		},
 	},
+
 	watch: {
 		show(newShow) {
 			if (newShow) {
@@ -172,37 +185,40 @@ export default {
 			}
 		},
 	},
+
 	methods: {
 		resetData() {
 			Object.assign(this.$data, this.$options.data.apply(this))
 		},
+
 		checkServerConnection() {
 			this.checkingServerConnection = true
 
 			const url = `apps/scim_client/servers${this.isEdit ? `/${this.server.id}` : ''}/verify`
 
 			axios.post(generateUrl(url), { params: this._buildServerParams() })
-				.then(res => {
+				.then((res) => {
 					if (res.data.success) {
 						showSuccess(t('scim_client', 'Server connection successful'))
 					} else {
 						showError(t('scim_client', 'Failed to connect to server. Check the logs'))
 					}
 				})
-				.catch(err => {
-					console.debug(err)
+				.catch((err) => {
+					logger.debug(err)
 					showError(t('scim_client', 'Failed to check connection to server. Check the logs'))
 				})
 				.finally(() => {
 					this.checkingServerConnection = false
 				})
 		},
+
 		registerServer() {
 			this.registeringServer = true
 
 			confirmPassword().then(() => {
 				axios.post(generateUrl('apps/scim_client/servers'), { params: this._buildServerParams() })
-					.then(res => {
+					.then((res) => {
 						if (res.data.success) {
 							showSuccess(t('scim_client', 'Server successfully registered, initial sync started'))
 							this.closeModal()
@@ -211,8 +227,8 @@ export default {
 							showError(t('scim_client', 'Failed to register server. Check the logs'))
 						}
 					})
-					.catch(err => {
-						console.debug(err)
+					.catch((err) => {
+						logger.debug(err)
 						showError(t('scim_client', 'Failed to register server. Check the logs'))
 					})
 					.finally(() => {
@@ -223,9 +239,10 @@ export default {
 				showError(t('scim_client', 'Password confirmation failed'))
 			})
 		},
+
 		updateServer() {
 			if (!this.isEdit) {
-				console.debug('Logic error: cannot update server if unset')
+				logger.debug('Logic error: cannot update server if unset')
 				return
 			}
 
@@ -233,7 +250,7 @@ export default {
 
 			confirmPassword().then(() => {
 				axios.put(generateUrl(`apps/scim_client/servers/${this.server.id}`), { params: this._buildServerParams() })
-					.then(res => {
+					.then((res) => {
 						if (res.data.success) {
 							showSuccess(t('scim_client', 'Server successfully updated'))
 							this.closeModal()
@@ -242,8 +259,8 @@ export default {
 							showError(t('scim_client', 'Failed to update server. Check the logs'))
 						}
 					})
-					.catch(err => {
-						console.debug(err)
+					.catch((err) => {
+						logger.debug(err)
 						showError(t('scim_client', 'Failed to update server. Check the logs'))
 					})
 					.finally(() => {
@@ -254,6 +271,7 @@ export default {
 				showError(t('scim_client', 'Password confirmation failed'))
 			})
 		},
+
 		_buildServerParams() {
 			return {
 				name: this.serverName.trim(),
@@ -261,6 +279,7 @@ export default {
 				api_key: this.serverApiKey,
 			}
 		},
+
 		closeModal() {
 			this.$emit('update:show', false)
 		},

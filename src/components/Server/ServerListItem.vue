@@ -6,24 +6,24 @@
 	<div class="server-list">
 		<NcListItem
 			:name="server.name"
-			:force-display-actions="true">
+			:forceDisplayActions="true">
 			<template #subname>
 				{{ server.url }}
 			</template>
 			<template #actions>
-				<NcActionButton :close-after-click="true" @click="syncServer(server)">
+				<NcActionButton :closeAfterClick="true" @click="syncServer(server)">
 					{{ t('scim_client', 'Sync') }}
 					<template #icon>
 						<SyncIcon :size="20" />
 					</template>
 				</NcActionButton>
-				<NcActionButton :close-after-click="true" @click="showEditModal()">
+				<NcActionButton :closeAfterClick="true" @click="showEditModal()">
 					{{ t('scim_client', 'Edit') }}
 					<template #icon>
 						<PencilOutlineIcon :size="20" />
 					</template>
 				</NcActionButton>
-				<NcActionButton :close-after-click="true" @click="showDeleteModal()">
+				<NcActionButton :closeAfterClick="true" @click="showDeleteModal()">
 					{{ t('scim_client', 'Delete') }}
 					<template #icon>
 						<NcLoadingIcon v-if="deleting" :size="20" />
@@ -35,33 +35,31 @@
 		<RegisterServerModal
 			v-model:show="showEditDialog"
 			:servers="servers"
-			:get-all-servers="getAllServers"
+			:getAllServers="getAllServers"
 			:server="server" />
 		<DeleteServerModal
 			v-show="showDeleteDialog"
 			v-model:show="showDeleteDialog"
 			:server="server"
 			:deleting="deleting"
-			:delete-server="deleteServer" />
+			:deleteServer="deleteServer" />
 	</div>
 </template>
 
 <script>
 import axios from '@nextcloud/axios'
-import { showSuccess, showError } from '@nextcloud/dialogs'
+import { showError, showSuccess } from '@nextcloud/dialogs'
 import { confirmPassword } from '@nextcloud/password-confirmation'
 import { generateUrl } from '@nextcloud/router'
-
 import NcActionButton from '@nextcloud/vue/components/NcActionButton'
 import NcListItem from '@nextcloud/vue/components/NcListItem'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
-
 import PencilOutlineIcon from 'vue-material-design-icons/PencilOutline.vue'
 import SyncIcon from 'vue-material-design-icons/Sync.vue'
 import TrashCanOutlineIcon from 'vue-material-design-icons/TrashCanOutline.vue'
-
 import DeleteServerModal from './DeleteServerModal.vue'
 import RegisterServerModal from './RegisterServerModal.vue'
+import logger from '../../logger.js'
 
 export default {
 	name: 'ServerListItem',
@@ -75,22 +73,24 @@ export default {
 		SyncIcon,
 		TrashCanOutlineIcon,
 	},
+
 	props: {
 		server: {
 			type: Object,
 			required: true,
-			default: () => {},
 		},
+
 		servers: {
 			type: Array,
 			required: true,
-			default: () => [],
 		},
+
 		getAllServers: {
 			type: Function,
 			required: true,
 		},
 	},
+
 	data() {
 		return {
 			deleting: false,
@@ -99,32 +99,34 @@ export default {
 			syncing: false,
 		}
 	},
+
 	methods: {
 		syncServer(server) {
 			this.syncing = true
 
 			axios.post(generateUrl(`apps/scim_client/servers/${server.id}/sync`))
-				.then(res => {
+				.then((res) => {
 					if (res.data.success) {
 						showSuccess(t('scim_client', 'Sync request successful. This may take a while'))
 					} else {
 						showError(t('scim_client', 'Sync request failed. Check the logs'))
 					}
 				})
-				.catch(err => {
-					console.debug(err)
+				.catch((err) => {
+					logger.debug(err)
 					showError(t('scim_client', 'Sync request failed. Check the logs'))
 				})
 				.finally(() => {
 					this.syncing = false
 				})
 		},
+
 		deleteServer(server) {
 			this.deleting = true
 
 			confirmPassword().then(() => {
 				axios.delete(generateUrl(`apps/scim_client/servers/${server.id}`))
-					.then(res => {
+					.then((res) => {
 						if (res.data.success) {
 							showSuccess(t('scim_client', 'Server successfully deleted'))
 							this.getAllServers()
@@ -132,8 +134,8 @@ export default {
 							showError(t('scim_client', 'Failed to delete server. Check the logs'))
 						}
 					})
-					.catch(err => {
-						console.debug(err)
+					.catch((err) => {
+						logger.debug(err)
 						showError(t('scim_client', 'Failed to delete server. Check the logs'))
 					})
 					.finally(() => {
@@ -146,9 +148,11 @@ export default {
 				showError(t('scim_client', 'Password confirmation failed'))
 			})
 		},
+
 		showEditModal() {
 			this.showEditDialog = true
 		},
+
 		showDeleteModal() {
 			this.showDeleteDialog = true
 		},

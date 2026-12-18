@@ -13,9 +13,7 @@
 
 <script>
 import { loadState } from '@nextcloud/initial-state'
-
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
-
 import ServerList from './Server/ServerList.vue'
 
 export default {
@@ -24,11 +22,13 @@ export default {
 		NcSettingsSection,
 		ServerList,
 	},
+
 	data() {
 		return {
 			servers: [],
 		}
 	},
+
 	mounted() {
 		this.servers = loadState('scim_client', 'admin-server-list')
 	},

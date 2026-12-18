@@ -1,12 +1,12 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2024 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 import { createAppConfig } from '@nextcloud/vite-config'
-import eslint from 'vite-plugin-eslint'
-import stylelint from 'vite-plugin-stylelint'
 import { join, resolve } from 'path'
+import eslint from 'vite-plugin-eslint2'
+import stylelint from 'vite-plugin-stylelint'
 
 const isProduction = process.env.NODE_ENV === 'production'
 
@@ -36,5 +36,5 @@ export default createAppConfig(
 		thirdPartyLicense: false,
 		inlineCSS: { relativeCSSInjection: true },
 		minify: isProduction,
-	}
+	},
 )
