@@ -4,7 +4,7 @@
  */
 
 import { createAppConfig } from '@nextcloud/vite-config'
-import eslint from 'vite-plugin-eslint'
+import eslint from 'vite-plugin-eslint2'
 import stylelint from 'vite-plugin-stylelint'
 import { join, resolve } from 'path'
 
