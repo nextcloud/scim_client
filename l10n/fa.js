@@ -6,7 +6,7 @@ OC.L10N.register(
     "Identity Management" : "مدیریت هویت",
     "SCIM Client" : "کلاینت SCIM",
     "Use Nextcloud as an SCIM identity provider" : "استفاده از نکست‌کلود به عنوان ارائه‌دهنده هویت SCIM",
-    "Use Nextcloud as an identity provider for external services using the [SCIM](https://scim.cloud/) standard.\n\nSimply add your SCIM servers in the admin settings, and the app will automatically sync all Nextcloud users and groups to your servers." : "از نکست‌کلود به عنوان ارائه‌دهنده هویت برای سرویس‌های خارجی با استفاده از استاندارد [SCIM](https://scim.cloud/) استفاده کنید.",
+    "Use Nextcloud as an identity provider for external services using the [SCIM](https://scim.cloud/) standard.\n\nSimply add your SCIM servers in the admin settings, and the app will automatically sync all Nextcloud users and groups to your servers." : "از نکست‌کلود به عنوان ارائه‌دهنده هویت برای سرویس‌های خارجی با استفاده از استاندارد [SCIM](https://scim.cloud/) استفاده کنید.\n\nکافی است سرورهای SCIM خود را در تنظیمات مدیریت اضافه کنید تا برنامه به‌طور خودکار همه کاربران و گروه‌های نکست‌کلود را با سرورهای شما همگام‌سازی کند.",
     "Use Nextcloud as an identity provider for external services using the SCIM standard." : "استفاده از نکست‌کلود به عنوان ارائه‌دهنده هویت برای سرویس‌های خارجی با استفاده از استاندارد SCIM.",
     "Delete Server Confirmation" : "تأیید حذف سرور",
     "Are you sure you want to delete this server?" : "آیا مطمئن هستید که می‌خواهید این سرور را حذف کنید؟",
