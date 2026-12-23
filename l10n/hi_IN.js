@@ -3,6 +3,8 @@ OC.L10N.register(
     {
     "Cancel" : "Cancel",
     "Delete" : "Delete",
-    "Save" : "Save"
+    "Name" : "नाम",
+    "Save" : "Save",
+    "Edit" : "संपादित करें"
 },
 "nplurals=2; plural=(n != 1);");

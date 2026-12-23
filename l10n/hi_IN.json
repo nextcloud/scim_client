@@ -1,6 +1,8 @@
 { "translations": {
     "Cancel" : "Cancel",
     "Delete" : "Delete",
-    "Save" : "Save"
+    "Name" : "नाम",
+    "Save" : "Save",
+    "Edit" : "संपादित करें"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
