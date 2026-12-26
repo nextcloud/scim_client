@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Cancel" : "Cancel",
     "Delete" : "Deler",
+    "Name" : "Nomine",
     "Save" : "Salveguardar",
     "Edit" : "Modificar"
 },

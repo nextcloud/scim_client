@@ -1,6 +1,7 @@
 { "translations": {
     "Cancel" : "Cancel",
     "Delete" : "Deler",
+    "Name" : "Nomine",
     "Save" : "Salveguardar",
     "Edit" : "Modificar"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

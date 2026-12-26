@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Cancel" : "Cancel",
     "Delete" : "Skrap",
+    "Name" : "Naam",
     "Save" : "Stoor",
     "Register" : "Registreer"
 },
