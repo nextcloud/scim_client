@@ -2,7 +2,7 @@ OC.L10N.register(
     "scim_client",
     {
     "Bad HTTP method" : "เมธอด HTTP ไม่ถูกต้อง",
-    "Bad credentials" : "ข้อมูลรับรองไม่ถูกต้อง",
+    "Bad credentials" : "ข้อมูลประจำตัวไม่ถูกต้อง",
     "Identity Management" : "การจัดการข้อมูลประจำตัว",
     "SCIM Client" : "SCIM Client",
     "Use Nextcloud as an SCIM identity provider" : "ใช้ Nextcloud เป็นผู้ให้บริการข้อมูลประจำตัว SCIM",
